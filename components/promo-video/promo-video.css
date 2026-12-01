@@ -1,0 +1,480 @@
+.bea-promo-page {
+  --blue: #1853c8;
+  --deep: #09285c;
+  --ink: #132a4c;
+  --muted: #67778e;
+  --orange: #ff853c;
+  --sky: #eef5ff;
+  --line: #dfe7f2;
+  --white: #fff;
+  --radius: 18px;
+  --shadow: 0 16px 50px rgba(16, 49, 101, 0.1);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.55;
+  position: relative;
+}
+
+.bea-promo-page .container {
+  max-width: 1192px;
+  padding: 0 26px;
+  margin: 0 auto;
+}
+
+.bea-promo-page .campaign-banner {
+  width: 100%;
+  line-height: 0;
+  background: #f2f6fd;
+  overflow: hidden;
+}
+
+.bea-promo-page .campaign-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bea-promo-page .hero {
+  background: linear-gradient(115deg, #eef5ff 0%, #f5f9ff 54%, #fff9f3 100%);
+  padding: 66px 0 71px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bea-promo-page .hero:before {
+  content: "";
+  position: absolute;
+  top: -200px;
+  right: -120px;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  border: 90px solid rgba(45, 110, 211, 0.035);
+  pointer-events: none;
+}
+
+.bea-promo-page .hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 475px;
+  align-items: center;
+  gap: 70px;
+}
+
+.bea-promo-page .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #fff;
+  border: 1px solid #dbe7f7;
+  border-radius: 100px;
+  color: var(--blue);
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.bea-promo-page .eyebrow:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+.bea-promo-page h1 {
+  font-size: clamp(36px, 4.3vw, 59px);
+  letter-spacing: -0.052em;
+  line-height: 1.1;
+  margin: 23px 0 21px;
+  color: var(--deep);
+  font-weight: 850;
+}
+
+.bea-promo-page h1 em {
+  color: var(--blue);
+  font-style: normal;
+}
+
+.bea-promo-page .hero-copy {
+  font-size: 17px;
+  line-height: 1.78;
+  color: #586d88;
+  max-width: 490px;
+  margin: 0;
+}
+
+.bea-promo-page .benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 22px;
+  margin-top: 28px;
+}
+
+.bea-promo-page .benefit {
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #254365;
+  font-weight: 650;
+}
+
+.bea-promo-page .tick {
+  width: 19px;
+  height: 19px;
+  background: #ddf4e8;
+  color: #13824c;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.bea-promo-page .offer-card {
+  background: #fff;
+  border: 1px solid #e3ebf5;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  padding: 30px 31px 27px;
+  position: relative;
+}
+
+.bea-promo-page .offer-card h2 {
+  font-size: 26px;
+  color: var(--deep);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  font-weight: 800;
+}
+
+.bea-promo-page .form-desc {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 24px;
+}
+
+.bea-promo-page .fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 15px;
+  row-gap: 17px;
+  margin-bottom: 24px;
+}
+
+.bea-promo-page .field.full {
+  grid-column: 1 / -1;
+}
+
+.bea-promo-page .field label {
+  font-size: 12px;
+  font-weight: 750;
+  color: #263d5c;
+  display: block;
+  margin-bottom: 7px;
+}
+
+.bea-promo-page .required {
+  color: #e76d3d;
+}
+
+.bea-promo-page .field input,
+.bea-promo-page .field select {
+  width: 100%;
+  border: 1px solid #dbe3ee;
+  border-radius: 9px;
+  background: white;
+  color: #172d49;
+  outline: none;
+  padding: 12px 13px;
+  font-size: 13px;
+  min-height: 45px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.bea-promo-page .field input::placeholder {
+  color: #a0adbd;
+}
+
+.bea-promo-page .field input:focus,
+.bea-promo-page .field select:focus {
+  border-color: #316ede;
+  box-shadow: 0 0 0 3px #dfeaff;
+}
+
+.bea-promo-page .field input.has-error,
+.bea-promo-page .field select.has-error {
+  border-color: #ef4444;
+  background-color: #fffaf9;
+}
+
+.bea-promo-page .field-error {
+  color: #ef4444;
+  font-size: 11px;
+  margin-top: 4px;
+  display: block;
+}
+
+.bea-promo-page .submit {
+  width: 100%;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 750;
+  border-radius: 10px;
+  padding: 13px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.2s;
+  box-shadow: 0 8px 20px rgba(24, 83, 200, 0.25);
+  cursor: pointer;
+}
+
+.bea-promo-page .submit:hover {
+  background: #1344a8;
+}
+
+.bea-promo-page .submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.bea-promo-page .after-submit {
+  font-size: 11px;
+  color: #8a9bb1;
+  text-align: center;
+  margin: 13px 0 0;
+}
+
+.bea-promo-page .notice {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 9px;
+  margin-top: 14px;
+}
+
+.bea-promo-page .notice.success {
+  background: #ddf4e8;
+  color: #13824c;
+  border: 1px solid #bcead1;
+}
+
+.bea-promo-page .notice.error {
+  background: #fde8e8;
+  color: #c81e1e;
+  border: 1px solid #f8b4b4;
+}
+
+.bea-promo-page .steps-section {
+  background: #f7faff;
+  border-top: 1px solid #ecf0f7;
+  border-bottom: 1px solid #ecf0f7;
+  padding: 64px 0 72px;
+}
+
+.bea-promo-page .section-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 44px;
+}
+
+.bea-promo-page .kicker {
+  font-size: 11px;
+  font-weight: 850;
+  color: var(--blue);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bea-promo-page .section-header h2 {
+  font-size: clamp(28px, 3.5vw, 38px);
+  letter-spacing: -0.035em;
+  color: var(--deep);
+  margin: 12px 0 10px;
+  font-weight: 850;
+}
+
+.bea-promo-page .section-header p {
+  color: #73849b;
+  font-size: 15px;
+  margin: 0;
+}
+
+.bea-promo-page .steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.bea-promo-page .step {
+  background: #fff;
+  border: 1px solid #e5ebf5;
+  border-radius: 20px;
+  padding: 32px 28px;
+  min-height: 190px;
+  box-shadow: 0 4px 20px rgba(16, 49, 101, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bea-promo-page .step:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(16, 49, 101, 0.06);
+}
+
+.bea-promo-page .step-num {
+  display: inline-grid;
+  place-items: center;
+  background: #eaf2ff;
+  color: var(--blue);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.bea-promo-page .step h3 {
+  color: var(--deep);
+  font-size: 17px;
+  margin: 18px 0 9px;
+  font-weight: 750;
+}
+
+.bea-promo-page .step p {
+  color: #718097;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.65;
+}
+
+.bea-promo-page .bottom-cta {
+  padding: 50px 0 65px;
+}
+
+.bea-promo-page .cta-shell {
+  background: var(--deep);
+  color: #fff;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 34px 44px;
+}
+
+.bea-promo-page .cta-shell h2 {
+  font-size: 25px;
+  letter-spacing: -0.03em;
+  margin: 0 0 6px;
+  font-weight: 750;
+}
+
+.bea-promo-page .cta-shell p {
+  font-size: 14px;
+  color: #bfd0ec;
+  margin: 0;
+}
+
+.bea-promo-page .cta-button {
+  background: #fff;
+  color: var(--deep);
+  font-size: 14px;
+  font-weight: 850;
+  padding: 14px 26px;
+  border-radius: 12px;
+  white-space: nowrap;
+  display: inline-block;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bea-promo-page .cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.bea-promo-page .float-top {
+  position: fixed;
+  bottom: 23px;
+  right: 22px;
+  background: #fff;
+  border: 1px solid #dbe5f3;
+  color: #1b58ba;
+  box-shadow: 0 6px 20px #102a4a16;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  z-index: 50;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.bea-promo-page .float-top:hover {
+  background: #f0f6ff;
+  border-color: #bcd4f5;
+}
+
+@media (max-width: 950px) {
+  .bea-promo-page .hero-grid {
+    grid-template-columns: 1fr 440px;
+    gap: 27px;
+  }
+}
+
+@media (max-width: 760px) {
+  .bea-promo-page .container {
+    padding: 0 19px;
+  }
+  .bea-promo-page .hero {
+    padding: 38px 0 42px;
+  }
+  .bea-promo-page .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .bea-promo-page h1 {
+    font-size: 40px;
+    max-width: 520px;
+  }
+  .bea-promo-page .hero-copy {
+    font-size: 15px;
+  }
+  .bea-promo-page .offer-card {
+    padding: 25px 21px;
+  }
+  .bea-promo-page .steps {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+  .bea-promo-page .section-header h2 {
+    font-size: 27px;
+  }
+  .bea-promo-page .cta-shell {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 430px) {
+  .bea-promo-page .fields {
+    grid-template-columns: 1fr;
+  }
+  .bea-promo-page .field.full {
+    grid-column: auto;
+  }
+}

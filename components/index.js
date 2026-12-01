@@ -1123,6 +1123,7 @@ export default function HomeComponent({
                         src={feature.image}
                         alt={feature.title}
                         className="w-12 h-12 sm:w-16 sm:h-16 object-contain"
+                        loading="lazy"
                       />
                     </div>
 
@@ -1583,12 +1584,14 @@ return (
       src={thumb}
       alt={video.title}
       className="w-full h-full object-cover"
+      loading="lazy"
     />
     <img
       src="https://img.poorvika.com//play_video.png"
       alt=""
       aria-hidden="true"
       className="absolute w-12 h-12"
+      loading="lazy"
     />
   </div>
 
@@ -1671,6 +1674,7 @@ return (
                                           src={`/uploads/products/${product.images?.[0]}` || "/placeholder.jpg"}
                                           alt={product.name || product.item_code || "Product"}
                                           className="object-contain w-full h-full"
+                                          loading="lazy"
                                         />
                                       </div>
                                     </Link>
@@ -1744,6 +1748,7 @@ return (
                                               src={`/uploads/products/${product.images?.[0]}` || "/placeholder.jpg"}
                                               alt={product.name || product.item_code || "Product"}
                                               className="object-contain w-full h-full"
+                                              loading="lazy"
                                             />
                                           </div>
                                         </Link>

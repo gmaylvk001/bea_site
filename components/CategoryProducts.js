@@ -473,7 +473,7 @@ const getBannerRedirectUrls = (urls) => {
                       <DiwaliCenterDecoration position="bottom" />
                       */}
                       {/* Category Banner */}
-                      <div className="flex-shrink-0 relative w-full md:w-[350px] h-48 sm:h-64 md:h-auto">
+                      <div className="flex-shrink-0 relative w-full md:w-[350px] h-[420px] sm:h-[480px] md:h-auto">
                         <div style={styleObj} className={`absolute inset-0 bg-cover bg-center    ${alignment === "right" ? "md:rounded-tr-lg md:rounded-br-lg" : "md:rounded-tl-lg md:rounded-bl-lg" }`}/>
                         <div className="relative z-10 h-full flex flex-col justify-end p-4 sm:p-6 text-white">
                                 <div className="w-full flex items-center justify-between mt-6 sm:mt-8 px-0 py-3 -mb-[11%]" style={{ margin: "0% 0% -9.5%" }}>

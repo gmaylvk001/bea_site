@@ -1056,6 +1056,7 @@ const Footer = ({ initialCategories = [] }) => {
             alt="BEA Mobile App Mockup"
             width={120}
             height={160}
+            loading="lazy"
             className="object-contain drop-shadow-xl w-[85px] sm:w-[95px] lg:w-[115px] min-[1440px]:w-[140px] min-[2560px]:w-[175px] h-auto"
           />
         </div>
@@ -1162,6 +1163,7 @@ const Footer = ({ initialCategories = [] }) => {
                   className="h-7 sm:h-7 lg:h-8 w-auto max-w-[200px] sm:max-w-[220px] lg:max-w-[240px] object-contain"
                   width={240}
                   height={32}
+                  loading="lazy"
                 />
               </div>
 
