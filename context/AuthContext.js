@@ -14,8 +14,25 @@ export const AuthProvider = ({ children }) => {
     try {
       const token = localStorage.getItem('token');
       if (!token) {
+        setUser(null);
+        setIsAuthenticated(false);
         setLoading(false);
         return;
+      }
+
+      // Restore cached JWT payload immediately to prevent auth flicker on reload
+      try {
+        const parts = token.split('.');
+        if (parts.length === 3) {
+          const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+          const decoded = JSON.parse(atob(base64));
+          if (!decoded.exp || decoded.exp * 1000 > Date.now()) {
+            setUser(decoded);
+            setIsAuthenticated(true);
+          }
+        }
+      } catch {
+        // Ignore malformed token decode; server check below will validate
       }
 
       const response = await fetch('/api/auth/check', {
@@ -26,12 +43,17 @@ export const AuthProvider = ({ children }) => {
 
       if (response.ok) {
         const data = await response.json();
-        setUser(data.user);
-        setIsAuthenticated(true);
+        if (data.loggedIn && data.user) {
+          setUser(data.user);
+          setIsAuthenticated(true);
+        } else {
+          localStorage.removeItem('token');
+          setUser(null);
+          setIsAuthenticated(false);
+        }
       }
     } catch (error) {
       console.error("Auth check failed:", error);
-      localStorage.removeItem('token');
     } finally {
       setLoading(false);
     }

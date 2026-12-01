@@ -741,6 +741,21 @@ const Header = ({ initialCategories = [] }) => {
       const token = localStorage.getItem('token');
       if (!token) return;
 
+      // Immediately restore decoded JWT user state on reload so header does not flash "Sign In"
+      try {
+        const parts = token.split('.');
+        if (parts.length === 3) {
+          const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+          const decoded = JSON.parse(atob(base64));
+          if (!decoded.exp || decoded.exp * 1000 > Date.now()) {
+            setUserData((prev) => prev || decoded);
+            setIsLoggedIn(true);
+          }
+        }
+      } catch {
+        // Ignore decode errors; server check below will validate
+      }
+
       const response = await fetch('/api/auth/check', {
         method: 'GET',
         headers: {
@@ -751,30 +766,30 @@ const Header = ({ initialCategories = [] }) => {
 
       if (response.ok) {
         const data = await response.json();
-        setIsLoggedIn(true);
-        if (data.role == "admin") {
-          setIsAdmin(true);
+        if (data.loggedIn && data.user) {
+          setIsLoggedIn(true);
+          if (data.role == "admin") {
+            setIsAdmin(true);
+          } else {
+            setIsAdmin(false);
+          }
+          setUserData(data.user);
+
+          try {
+            const loyaltyRes = await fetch(`/api/award-points?phone=${data.phone || ''}`);
+            const loyaltyData = await loyaltyRes.json();
+            if (loyaltyData.success) {
+              setLoyaltyPoints(loyaltyData.points);
+            }
+          } catch (e) {
+            console.error('Loyalty fetch failed:', e);
+          }
         } else {
+          localStorage.removeItem('token');
+          setIsLoggedIn(false);
+          setUserData(null);
           setIsAdmin(false);
         }
-        setUserData(data.user);
-        console.log("user data:", data.user);
-        console.log("phone:", data.phone);
-
-        try {
-          const loyaltyRes = await fetch(`/api/award-points?phone=${data.phone || ''}`);
-          const loyaltyData = await loyaltyRes.json();
-          if (loyaltyData.success) {
-
-            setLoyaltyPoints(loyaltyData.points);
-          }
-        } catch (e) {
-          console.error('Loyalty fetch failed:', e);
-        }
-      } else {
-        localStorage.removeItem('token');
-        setIsLoggedIn(false);
-        setShowAuthModal(true);
       }
     } catch (error) {
       console.error("Error checking auth status:", error);
