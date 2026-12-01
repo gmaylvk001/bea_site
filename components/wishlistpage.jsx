@@ -10,6 +10,7 @@ import { v4 as uuidv4 } from "uuid";
 import { useCart } from "@/context/CartContext";
 import { useModal } from "@/context/ModalContext";
 import { useHeaderdetails } from "@/context/HeaderContext";
+import { useWishlist } from "@/context/WishlistContext";
 import { trackAddToCart, ga4AddToCart } from "@/utils/nextjs-event-tracking";
 
 function formatPrice(n) {
@@ -785,6 +786,7 @@ export default function WishlistPage() {
   const [brandMap, setBrandMap] = useState({});
   const { updateCartCount } = useCart();
   const { openAuthModal } = useModal();
+  const { updateWishlist } = useWishlist();
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
   const fetchWishlist = useCallback(async () => {
@@ -835,8 +837,10 @@ export default function WishlistPage() {
         toast.error(data.message || "Failed to remove item");
         return;
       }
-      setItems((prev) => prev.filter((i) => i.id !== wishlistEntryId));
+      const updatedItems = items.filter((i) => i.id !== wishlistEntryId);
+      setItems(updatedItems);
       setSelectedIds((prev) => prev.filter((x) => x !== wishlistEntryId));
+      updateWishlist(updatedItems, updatedItems.length);
     } catch (e) {
       console.error(e);
       toast.error("Failed to remove item");
@@ -856,8 +860,10 @@ export default function WishlistPage() {
           })
         )
       );
-      setItems((prev) => prev.filter((i) => !selectedIds.includes(i.id)));
+      const updatedItems = items.filter((i) => !selectedIds.includes(i.id));
+      setItems(updatedItems);
       setSelectedIds([]);
+      updateWishlist(updatedItems, updatedItems.length);
       toast.success("Wishlist cleared");
     } catch (e) {
       console.error(e);
@@ -889,8 +895,10 @@ export default function WishlistPage() {
           })
         )
       );
-      setItems((prev) => prev.filter((i) => !selectedIds.includes(i.id)));
+      const updatedItems = items.filter((i) => !selectedIds.includes(i.id));
+      setItems(updatedItems);
       setSelectedIds([]);
+      updateWishlist(updatedItems, updatedItems.length);
       router.push("/cart");
     } catch (e) {
       console.error(e);
