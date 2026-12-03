@@ -834,6 +834,7 @@ const Footer = ({ initialCategories = [] }) => {
                       <li><Link href="/careers">Careers</Link></li>
                       <li><Link href="/location">Our Stores</Link></li>
                       <li><Link href="/loyalty">Loyalty Points</Link></li>
+                      <li><Link href="/offerhub">Offer Hub</Link></li>
                     </ul>
                   </div>
 
