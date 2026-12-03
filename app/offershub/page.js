@@ -17,12 +17,12 @@ export async function generateMetadata() {
     title,
     description,
     alternates: {
-      canonical: buildCanonicalUrl("/offerhub"),
+      canonical: buildCanonicalUrl("/offershub"),
     },
     openGraph: {
       title,
       description,
-      url: `${baseUrl}/offerhub`,
+      url: `${baseUrl}/offershub`,
       type: "website",
       images: [{ url: bannerUrl }],
     },
@@ -68,7 +68,7 @@ export default async function OfferHubRoute() {
         name: "Offers Hub | Bharath Electronics & Appliances",
         description:
           "Explore our latest live electronics offers, festival discounts, and past campaigns.",
-        url: `${baseUrl}/offerhub`,
+        url: `${baseUrl}/offershub`,
         primaryImageOfPage: {
           "@type": "ImageObject",
           url: `${baseUrl}/uploads/offerhub.png`,
@@ -87,7 +87,7 @@ export default async function OfferHubRoute() {
             "@type": "ListItem",
             position: 2,
             name: "Offers Hub",
-            item: `${baseUrl}/offerhub`,
+            item: `${baseUrl}/offershub`,
           },
         ],
       },
@@ -106,7 +106,7 @@ export default async function OfferHubRoute() {
                   ? offer.redirectUrl.startsWith("http")
                     ? offer.redirectUrl
                     : `${baseUrl}${offer.redirectUrl.startsWith("/") ? "" : "/"}${offer.redirectUrl}`
-                  : `${baseUrl}/offerhub`,
+                  : `${baseUrl}/offershub`,
               })),
             },
           ]
