@@ -22,6 +22,11 @@ const OfferHubSchema = new mongoose.Schema(
       default: "",
       trim: true,
     },
+    expiredDate: {
+      type: String,
+      default: "",
+      trim: true,
+    },
     category: {
       type: String,
       enum: ["general", "festival"],

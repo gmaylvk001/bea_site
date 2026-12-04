@@ -24,7 +24,7 @@ export async function GET(req) {
     }
 
     const offers = await OfferHub.find(query)
-      .sort({ order: 1, createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .lean();
 
     const total = await OfferHub.countDocuments({});
@@ -57,6 +57,7 @@ export async function POST(req) {
     const title = String(formData.get("title") || "").trim();
     const description = String(formData.get("description") || "").trim();
     const redirectUrl = String(formData.get("redirectUrl") || "").trim();
+    const expiredDate = String(formData.get("expiredDate") || "").trim();
     const category =
       String(formData.get("category") || "general").toLowerCase() === "festival"
         ? "festival"
@@ -65,7 +66,6 @@ export async function POST(req) {
       String(formData.get("status") || "active").toLowerCase() === "inactive"
         ? "inactive"
         : "active";
-    const order = Number(formData.get("order")) || 0;
     const imageFile = formData.get("image");
 
     if (!title || !description) {
@@ -94,9 +94,9 @@ export async function POST(req) {
       description,
       image: imagePath,
       redirectUrl,
+      expiredDate,
       category,
       status,
-      order,
     });
 
     return NextResponse.json(
@@ -126,14 +126,15 @@ export async function PUT(req) {
       const title = formData.get("title");
       const description = formData.get("description");
       const redirectUrl = formData.get("redirectUrl");
+      const expiredDate = formData.get("expiredDate");
       const category = formData.get("category");
       const status = formData.get("status");
-      const order = formData.get("order");
       const imageFile = formData.get("image");
 
       if (title !== null) updateFields.title = String(title).trim();
       if (description !== null) updateFields.description = String(description).trim();
       if (redirectUrl !== null) updateFields.redirectUrl = String(redirectUrl).trim();
+      if (expiredDate !== null) updateFields.expiredDate = String(expiredDate).trim();
       if (category !== null) {
         updateFields.category =
           String(category).toLowerCase() === "festival" ? "festival" : "general";
@@ -142,7 +143,6 @@ export async function PUT(req) {
         updateFields.status =
           String(status).toLowerCase() === "inactive" ? "inactive" : "active";
       }
-      if (order !== null && order !== "") updateFields.order = Number(order) || 0;
 
       if (imageFile && typeof imageFile !== "string" && imageFile.size > 0) {
         updateFields.image = await saveHomeSettingImage(imageFile, {
@@ -157,6 +157,8 @@ export async function PUT(req) {
         updateFields.description = String(body.description).trim();
       if (body.redirectUrl !== undefined)
         updateFields.redirectUrl = String(body.redirectUrl).trim();
+      if (body.expiredDate !== undefined)
+        updateFields.expiredDate = String(body.expiredDate).trim();
       if (body.category !== undefined) {
         updateFields.category =
           String(body.category).toLowerCase() === "festival" ? "festival" : "general";

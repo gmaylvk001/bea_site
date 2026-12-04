@@ -7,9 +7,9 @@ const INITIAL_FORM = {
   title: "",
   description: "",
   redirectUrl: "",
+  expiredDate: "",
   category: "general",
   status: "active",
-  order: 0,
   imageFile: null,
   existingImage: "",
 };
@@ -93,9 +93,9 @@ export default function OfferHubComponent() {
       title: offer.title || "",
       description: offer.description || "",
       redirectUrl: offer.redirectUrl || "",
+      expiredDate: offer.expiredDate || "",
       category: offer.category || "general",
       status: offer.status || "active",
-      order: offer.order ?? 0,
       imageFile: null,
       existingImage: offer.image || "",
     });
@@ -128,9 +128,9 @@ export default function OfferHubComponent() {
       fd.append("title", form.title.trim());
       fd.append("description", form.description.trim());
       fd.append("redirectUrl", form.redirectUrl.trim());
+      fd.append("expiredDate", form.expiredDate || "");
       fd.append("category", form.category);
       fd.append("status", form.status);
-      fd.append("order", String(form.order || 0));
       if (form.imageFile) {
         fd.append("image", form.imageFile);
       }
@@ -234,22 +234,22 @@ export default function OfferHubComponent() {
             <Icon icon="mdi:tag-multiple-outline" className="text-2xl" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-gray-800">Offer Hub</h1>
+            <h1 className="text-2xl font-bold text-gray-800">Offers Hub</h1>
             <p className="text-sm text-gray-500">
-              Manage campaign offer cards, images, redirect URLs, and Live/Expired status for /offerhub
+              Manage campaign offer cards, images, redirect URLs, and Live/Expired status for /offershub
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
           <a
-            href="/offerhub"
+            href="/offershub"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-3.5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-medium rounded-lg transition"
           >
             <Icon icon="mdi:open-in-new" className="text-base" />
-            <span>View /offerhub</span>
+            <span>View /offershub</span>
           </a>
           <button
             onClick={openAddModal}
@@ -340,11 +340,12 @@ export default function OfferHubComponent() {
           <table className="w-full text-left text-sm text-gray-600">
             <thead className="bg-gray-50 border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase">
               <tr>
-                <th className="py-3.5 px-4">Order</th>
+                <th className="py-3.5 px-4">#</th>
                 <th className="py-3.5 px-4">Image</th>
                 <th className="py-3.5 px-4">Title & Description</th>
                 <th className="py-3.5 px-4">Category</th>
                 <th className="py-3.5 px-4">Redirect URL</th>
+                <th className="py-3.5 px-4">Expired Date</th>
                 <th className="py-3.5 px-4">Status</th>
                 <th className="py-3.5 px-4 text-center">Actions</th>
               </tr>
@@ -352,23 +353,23 @@ export default function OfferHubComponent() {
             <tbody className="divide-y divide-gray-100">
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-gray-400">
+                  <td colSpan={8} className="py-12 text-center text-gray-400">
                     Loading offers...
                   </td>
                 </tr>
               ) : filteredOffers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-gray-400">
+                  <td colSpan={8} className="py-12 text-center text-gray-400">
                     No offers found. Click &ldquo;Add Offer&rdquo; to create one.
                   </td>
                 </tr>
               ) : (
-                filteredOffers.map((offer) => {
+                filteredOffers.map((offer, idx) => {
                   const isActive = offer.status === "active";
                   return (
                     <tr key={offer._id} className="hover:bg-gray-50/60">
-                      <td className="py-3 px-4 font-medium text-gray-700">
-                        {offer.order ?? 0}
+                      <td className="py-3 px-4 font-medium text-gray-500">
+                        {idx + 1}
                       </td>
                       <td className="py-3 px-4">
                         <img
@@ -392,6 +393,9 @@ export default function OfferHubComponent() {
                       </td>
                       <td className="py-3 px-4 max-w-[200px] truncate text-xs text-blue-600">
                         {offer.redirectUrl || "-"}
+                      </td>
+                      <td className="py-3 px-4 text-xs text-gray-600 whitespace-nowrap">
+                        {offer.expiredDate || "-"}
                       </td>
                       <td className="py-3 px-4">
                         <button
@@ -526,12 +530,12 @@ export default function OfferHubComponent() {
 
                 <div>
                   <label className="block text-xs font-semibold text-gray-700 uppercase mb-1">
-                    Sort Order
+                    Offer Expired Date
                   </label>
                   <input
-                    type="number"
-                    value={form.order}
-                    onChange={(e) => setForm({ ...form, order: Number(e.target.value) })}
+                    type="date"
+                    value={form.expiredDate}
+                    onChange={(e) => setForm({ ...form, expiredDate: e.target.value })}
                     className="w-full px-2.5 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>

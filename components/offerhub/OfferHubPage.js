@@ -4,6 +4,17 @@ import { useState, useMemo } from "react";
 import Link from "next/link";
 import { FiClock, FiGift } from "react-icons/fi";
 
+function formatExpiredDate(dateStr) {
+  if (!dateStr) return "";
+  const parsed = new Date(`${dateStr}T00:00:00`);
+  if (Number.isNaN(parsed.getTime())) return dateStr;
+  return parsed.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 export default function OfferHubPage({ initialOffers = [] }) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [bannerError, setBannerError] = useState(false);
@@ -26,7 +37,7 @@ export default function OfferHubPage({ initialOffers = [] }) {
       className={`h-full flex flex-col rounded-2xl overflow-hidden border transition-all duration-300 ${
         isActive
           ? "bg-[#fdf8ee] border-[#efe6d5] shadow-sm hover:shadow-lg hover:-translate-y-1 cursor-pointer"
-          : "bg-[#f3f4f6] border-gray-200 grayscale opacity-85 cursor-not-allowed select-none"
+          : "bg-[#f3f4f6] border-gray-200 grayscale opacity-85 shadow-sm hover:shadow-md hover:-translate-y-1 cursor-pointer"
       }`}
     >
       {/* Offer Card Image */}
@@ -34,9 +45,7 @@ export default function OfferHubPage({ initialOffers = [] }) {
         <img
           src={offer.image}
           alt={offer.title}
-          className={`w-full h-full object-cover transition-transform duration-300 ${
-            isActive ? "group-hover:scale-105" : ""
-          }`}
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </div>
 
@@ -68,6 +77,12 @@ export default function OfferHubPage({ initialOffers = [] }) {
         >
           {offer.description}
         </p>
+
+        {offer.expiredDate && (
+          <p className="text-[11px] text-gray-500 font-medium mt-1">
+            Offer period ended on {formatExpiredDate(offer.expiredDate)}
+          </p>
+        )}
       </div>
     </div>
   );
@@ -171,13 +186,9 @@ export default function OfferHubPage({ initialOffers = [] }) {
               const isActive = offer.status === "active";
               const href = (offer.redirectUrl || "").trim();
 
-              if (!isActive || !href) {
+              if (!href) {
                 return (
-                  <div
-                    key={offer._id}
-                    aria-disabled={!isActive}
-                    className={!isActive ? "pointer-events-none" : ""}
-                  >
+                  <div key={offer._id}>
                     {renderCardContent(offer, isActive)}
                   </div>
                 );
@@ -195,14 +206,14 @@ export default function OfferHubPage({ initialOffers = [] }) {
                     rel="noopener noreferrer"
                     className="group block h-full"
                   >
-                    {renderCardContent(offer, true)}
+                    {renderCardContent(offer, isActive)}
                   </a>
                 );
               }
 
               return (
                 <Link key={offer._id} href={href} className="group block h-full">
-                  {renderCardContent(offer, true)}
+                  {renderCardContent(offer, isActive)}
                 </Link>
               );
             })}

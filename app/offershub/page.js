@@ -39,7 +39,7 @@ async function getOffers() {
   try {
     await dbConnect();
     const docs = await OfferHub.find({})
-      .sort({ order: 1, createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .lean();
 
     return docs.map((doc) => ({

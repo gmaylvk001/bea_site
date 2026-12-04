@@ -6,7 +6,7 @@ export async function GET() {
   try {
     await dbConnect();
     const offers = await OfferHub.find({})
-      .sort({ order: 1, createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
       .lean();
 
     return NextResponse.json(
